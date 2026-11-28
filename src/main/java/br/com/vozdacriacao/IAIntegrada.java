@@ -49,5 +49,5 @@ final class IAIntegrada {
         }catch(LinkageError e){throw new IOException("IA integrada: biblioteca nativa incompatível com o sistema",e);}
     }
     private static String limpar(String s){return s.replace("<|","< |");}
-    static synchronized void fechar(){if(modelo!=null){modelo.close();modelo=null;}}
+    static synchronized void fechar(){if(modelo!=null){LlamaModel m=modelo;modelo=null;m.close();}}
 }

@@ -61,7 +61,9 @@ jobs:
         shell: pwsh
         run: |
           $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-          & $csc /nologo /target:exe /platform:x64 /optimize+ /out:Instalar-La-Craft-0.9.13-LEVE.exe /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Web.Extensions.dll /resource:pacote/La-Craft-Infinite-0.9.13-LEVE.zip,modpack.zip installer/Instalador.cs
+          $fonte = (Resolve-Path 'installer/Instalador.cs').Path
+          $pacote = (Resolve-Path 'pacote/La-Craft-Infinite-0.9.13-LEVE.zip').Path
+          & $csc /nologo /target:exe /platform:x64 /optimize+ /out:Instalar-La-Craft-0.9.13-LEVE.exe /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Web.Extensions.dll "/resource:$pacote,modpack.zip" "$fonte"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & .\Instalar-La-Craft-0.9.13-LEVE.exe --verify
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

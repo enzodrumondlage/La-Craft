@@ -24,7 +24,7 @@ jobs:
           echo 'e6d6a23b9e94a47446d8f2797182031f2f1c7710dc9540e0e3a7fea17a4fa675ca9655dd49566cbacc4b033b8a4b289f545846fba63e280970d8efa34891c7d2  runtime/voicechat.jar' | sha512sum -c -
       - name: Renderizar cliente de desenvolvimento
         run: |
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 900 xvfb-run -a -s '-screen 0 1280x720x24' gradle runTesteGrafico --no-daemon
+          ALSOFT_DRIVERS=null LIBGL_ALWAYS_SOFTWARE=1 timeout 900 xvfb-run -a -s '-screen 0 1280x720x24' gradle runTesteGrafico --no-daemon
           test -s build/testeGrafico/lacraft-grafico-ok.txt
           test -s build/testeGrafico/lacraft-teste-grafico.png
       - uses: actions/upload-artifact@v4
